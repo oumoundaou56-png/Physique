@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours — Circuits électriques</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --card: #161B22;
+    --blue: #3B82F6;
+    --yellow: #F59E0B;
+    --green: #10B981;
+    --red: #EF4444;
+    --purple: #8B5CF6;
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --border: #30363D;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+nav {
+position: sticky; top: 0; z-index: 100;
+background: rgba(13,17,23,0.95);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(–border);
+padding: 12px 20px;
+display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+nav span { font-family: ‘Fredoka One’, cursive; color: var(–yellow); font-size: 1.1em; margin-right: 10px; }
+nav a {
+color: var(–muted); text-decoration: none; font-size: 0.9em; font-weight: 700;
+padding: 5px 12px; border-radius: 20px; transition: all .2s;
+}
+nav a:hover { background: rgba(245,158,11,0.15); color: var(–yellow); }
+
+.hero {
+background: linear-gradient(135deg, #0a0a1a, #12103A 40%, #0D1117);
+padding: 80px 20px 90px;
+text-align: center;
+position: relative;
+overflow: hidden;
+clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+}
+.hero::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: radial-gradient(circle at 50% 100%, rgba(245,158,11,0.18) 0%, transparent 65%);
+}
+.hero-emoji { font-size: 75px; display: block; margin-bottom: 14px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+.hero h1 { font-family: ‘Fredoka One’, cursive; font-size: 3.2em; color: white; text-shadow: 0 0 40px rgba(245,158,11,0.5); }
+.hero p { font-size: 1.15em; color: rgba(255,255,255,0.7); margin-top: 10px; }
+.hero-badges { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 6px 16px; font-size: 0.85em; color: rgba(255,255,255,0.75); }
+
+main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+.chapitre {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 20px;
+margin-bottom: 30px;
+overflow: hidden;
+}
+.chapitre-header {
+padding: 22px 28px;
+border-bottom: 1px solid var(–border);
+display: flex; align-items: center; gap: 14px;
+}
+.ch-serie { background: linear-gradient(90deg, rgba(59,130,246,0.2), transparent); }
+.ch-derive { background: linear-gradient(90deg, rgba(16,185,129,0.2), transparent); }
+.ch-compare { background: linear-gradient(90deg, rgba(139,92,246,0.2), transparent); }
+.ch-quiz-head { background: linear-gradient(90deg, rgba(245,158,11,0.2), transparent); }
+
+.chapitre-header .num {
+width: 42px; height: 42px; border-radius: 10px;
+color: white; font-family: ‘Fredoka One’, cursive; font-size: 1.3em;
+display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.chapitre-header h2 { font-family: ‘Fredoka One’, cursive; font-size: 1.5em; color: white; }
+.chapitre-body { padding: 24px 28px; }
+
+p { margin-bottom: 14px; }
+
+.def-box {
+border-left: 4px solid var(–yellow);
+border-radius: 0 12px 12px 0;
+padding: 14px 18px;
+margin: 14px 0;
+}
+.def-blue { background: rgba(59,130,246,0.1); border-color: var(–blue); }
+.def-green { background: rgba(16,185,129,0.1); border-color: var(–green); }
+.def-yellow { background: rgba(245,158,11,0.1); border-color: var(–yellow); }
+.def-box strong { font-size: 1.05em; }
+
+.info-box {
+background: rgba(139,92,246,0.1);
+border: 1px solid rgba(139,92,246,0.3);
+border-radius: 12px;
+padding: 14px 18px;
+margin: 14px 0;
+display: flex; gap: 12px; align-items: flex-start;
+}
+.info-box .icon { font-size: 1.5em; flex-shrink: 0; }
+
+/* SCHEMA SVG */
+.schema-wrap {
+background: #07090f;
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 20px;
+margin: 20px 0;
+text-align: center;
+}
+.schema-wrap p { color: var(–muted); font-size: 0.85em; margin-bottom: 12px; }
+
+/* TABS SERIE / DERIVE */
+.circuit-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.ctab {
+flex: 1; padding: 12px; border-radius: 12px; border: 2px solid var(–border);
+background: rgba(255,255,255,0.04); color: var(–muted); cursor: pointer;
+font-family: ‘Nunito’, sans-serif; font-weight: 700; font-size: 1em;
+transition: all .2s; text-align: center;
+}
+.ctab:hover { border-color: var(–yellow); color: var(–yellow); }
+.ctab.active-serie { background: rgba(59,130,246,0.15); border-color: var(–blue); color: #93C5FD; }
+.ctab.active-derive { background: rgba(16,185,129,0.15); border-color: var(–green); color: #6EE7B7; }
+.circuit-panel { display: none; }
+.circuit-panel.active { display: block; }
+
+/* COMPARE TABLE */
+.compare-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0; }
+.compare-table th, .compare-table td {
+padding: 14px 16px; text-align: left; border-bottom: 1px solid var(–border); font-size: 0.95em;
+}
+.compare-table th { font-family: ‘Fredoka One’, cursive; font-size: 1.1em; color: white; }
+.compare-table tr:last-child td { border-bottom: none; }
+.th-serie { background: rgba(59,130,246,0.15); color: #93C5FD !important; }
+.th-derive { background: rgba(16,185,129,0.15); color: #6EE7B7 !important; }
+.td-serie { color: #93C5FD; }
+.td-derive { color: #6EE7B7; }
+.td-label { color: var(–muted); font-weight: 700; }
+
+/* QUIZ */
+.quiz-progress { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.q-dot { width: 14px; height: 14px; border-radius: 50%; background: var(–border); transition: all .3s; }
+.q-dot.done-ok { background: var(–green); }
+.q-dot.done-nok { background: var(–red); }
+.q-dot.current { background: var(–yellow); box-shadow: 0 0 8px rgba(245,158,11,0.5); }
+
+.quiz-card {
+background: rgba(255,255,255,0.04); border: 1px solid var(–border);
+border-radius: 20px; padding: 28px;
+}
+.quiz-q { font-family: ‘Fredoka One’, cursive; font-size: 1.4em; color: white; margin-bottom: 20px; }
+.quiz-options { display: grid; gap: 10px; }
+.quiz-opt {
+padding: 14px 20px; border-radius: 12px; border: 2px solid var(–border);
+background: rgba(255,255,255,0.04); cursor: pointer; font-size: 1em; font-weight: 600;
+font-family: ‘Nunito’, sans-serif; text-align: left; color: var(–text); transition: all .2s;
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(–yellow); background: rgba(245,158,11,0.1); }
+.quiz-opt.correct { background: rgba(16,185,129,0.2); border-color: var(–green); color: #6EE7B7; }
+.quiz-opt.wrong { background: rgba(239,68,68,0.15); border-color: var(–red); color: #FCA5A5; }
+.quiz-feedback {
+margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+font-weight: 700; font-size: 0.95em; display: none;
+}
+.fb-ok { background: rgba(16,185,129,0.15); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.3); }
+.fb-nok { background: rgba(239,68,68,0.15); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.3); }
+.quiz-next {
+margin-top: 16px; padding: 12px 28px; background: var(–yellow); color: #0D1117;
+border: none; border-radius: 50px; font-size: 1em; font-weight: 800; cursor: pointer;
+font-family: ‘Nunito’, sans-serif; display: none;
+}
+.quiz-score {
+text-align: center; padding: 30px 20px;
+}
+.score-big { font-size: 5em; }
+.score-big-text { font-family: ‘Fredoka One’, cursive; font-size: 2.2em; color: white; margin: 10px 0; }
+.quiz-restart {
+padding: 14px 32px; background: var(–yellow); color: #0D1117; border: none;
+border-radius: 50px; font-size: 1.1em; font-weight: 800; cursor: pointer;
+font-family: ‘Nunito’, sans-serif; margin-top: 20px;
+}
+
+/* RETENIR */
+.retenir {
+background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(16,185,129,0.08));
+border: 2px solid rgba(245,158,11,0.4);
+border-radius: 16px; padding: 24px 28px; margin-top: 30px;
+}
+.retenir h3 { font-family: ‘Fredoka One’, cursive; font-size: 1.4em; color: var(–yellow); margin-bottom: 14px; }
+.retenir ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.retenir ul li::before { content: “⚡ “; }
+.retenir ul li { font-weight: 600; }
+
+/* ANIMATION fil électrique hero */
+.wire { stroke-dasharray: 300; stroke-dashoffset: 300; animation: drawWire 2s ease forwards; }
+@keyframes drawWire { to { stroke-dashoffset: 0; } }
+
+/* Lampe animation */
+.lamp-glow { animation: glow 1.5s infinite alternate; }
+@keyframes glow { from{opacity:0.4;} to{opacity:1;} }
+</style>
+
+</head>
+<body>
+
+<nav>
+  <span>⚡ Circuits</span>
+  <a href="#part1">C'est quoi ?</a>
+  <a href="#part2">En série</a>
+  <a href="#part3">En dérivation</a>
+  <a href="#part4">Comparaison</a>
+  <a href="#part5">Quiz</a>
+</nav>
+
+<div class="hero">
+  <span class="hero-emoji">⚡</span>
+  <h1>Circuits électriques</h1>
+  <p>Série et dérivation — 5ème • Physique-Chimie</p>
+  <div class="hero-badges">
+    <span class="badge">💡 Schémas animés</span>
+    <span class="badge">🔄 Comparaison</span>
+    <span class="badge">🎯 Quiz</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- PARTIE 1 : C'est quoi -->
+
+  <div class="chapitre" id="part1">
+    <div class="chapitre-header ch-serie">
+      <div class="num" style="background:var(--yellow)">1</div>
+      <h2>C'est quoi un circuit électrique ?</h2>
+    </div>
+    <div class="chapitre-body">
+      <p>Un circuit électrique, c'est un <strong>chemin fermé</strong> que le courant électrique peut parcourir. Sans chemin fermé, le courant ne peut pas passer et les lampes ne s'allument pas.</p>
+
+```
+  <div class="def-box def-yellow">
+    <strong>⚡ Dipôle :</strong><br>
+    Un dipôle est n'importe quel composant d'un circuit qui a deux bornes : une lampe, une pile, une résistance, un interrupteur...
+  </div>
+
+  <p>Un circuit est composé de :</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:14px 0">
+    <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
+      <div style="font-size:2em">🔋</div>
+      <p style="margin:6px 0 0;font-weight:700">La pile</p>
+      <p style="font-size:0.85em;color:var(--muted);margin:0">Fournit l'énergie</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
+      <div style="font-size:2em">💡</div>
+      <p style="margin:6px 0 0;font-weight:700">La lampe</p>
+      <p style="font-size:0.85em;color:var(--muted);margin:0">Reçoit l'énergie</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
+      <div style="font-size:2em">🔌</div>
+      <p style="margin:6px 0 0;font-weight:700">Les fils</p>
+      <p style="font-size:0.85em;color:var(--muted);margin:0">Transportent le courant</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
+      <div style="font-size:2em">🔲</div>
+      <p style="margin:6px 0 0;font-weight:700">L'interrupteur</p>
+      <p style="font-size:0.85em;color:var(--muted);margin:0">Ouvre/ferme le circuit</p>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <span class="icon">💡</span>
+    <div>Si le circuit est <strong>ouvert</strong> (fil coupé, interrupteur ouvert, lampe grillée), le courant ne peut plus passer et <strong>tout s'arrête</strong>... sauf dans un circuit en dérivation !</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- PARTIE 2 : Série / Dérivation avec tabs -->
+
+  <div class="chapitre" id="part2">
+    <div class="chapitre-header ch-serie">
+      <div class="num" style="background:var(--blue)">2</div>
+      <h2>Les deux types de circuits</h2>
+    </div>
+    <div class="chapitre-body">
+      <div class="circuit-tabs">
+        <button class="ctab active-serie" onclick="showCircuit('serie', this)">🔵 Circuit en SÉRIE</button>
+        <button class="ctab" onclick="showCircuit('derive', this)">🟢 Circuit en DÉRIVATION</button>
+      </div>
+
+```
+  <!-- SERIE -->
+  <div class="circuit-panel active" id="panel-serie">
+    <div class="def-box def-blue">
+      <strong style="color:#93C5FD">🔵 Circuit en série :</strong><br>
+      Tous les dipôles sont branchés <strong>les uns à la suite des autres</strong>. Il y a <strong>un seul chemin</strong> pour le courant.
+    </div>
+
+    <div class="schema-wrap">
+      <p>📐 Schéma d'un circuit en série (2 lampes)</p>
+      <svg viewBox="0 0 500 260" width="100%" style="max-width:480px">
+        <rect width="500" height="260" fill="#07090f" rx="12"/>
+        <!-- Cadre circuit -->
+        <rect x="60" y="50" width="380" height="160" rx="14" fill="none" stroke="#3B82F6" stroke-width="3" class="wire"/>
+
+        <!-- PILE gauche -->
+        <line x1="60" y1="110" x2="60" y2="150" stroke="#F59E0B" stroke-width="4"/>
+        <line x1="48" y1="110" x2="72" y2="110" stroke="#F59E0B" stroke-width="4"/>
+        <line x1="54" y1="150" x2="66" y2="150" stroke="#F59E0B" stroke-width="2"/>
+        <text x="30" y="135" fill="#F59E0B" font-size="11" font-weight="bold">PILE</text>
+
+        <!-- LAMPE 1 -->
+        <circle cx="200" cy="50" r="22" fill="none" stroke="#3B82F6" stroke-width="2.5"/>
+        <line x1="186" y1="36" x2="214" y2="64" stroke="#3B82F6" stroke-width="2"/>
+        <line x1="214" y1="36" x2="186" y2="64" stroke="#3B82F6" stroke-width="2"/>
+        <circle cx="200" cy="50" r="22" fill="rgba(59,130,246,0.15)" class="lamp-glow"/>
+        <text x="188" y="92" fill="#93C5FD" font-size="12" font-weight="bold">Lampe 1</text>
+
+        <!-- LAMPE 2 -->
+        <circle cx="340" cy="50" r="22" fill="none" stroke="#3B82F6" stroke-width="2.5"/>
+        <line x1="326" y1="36" x2="354" y2="64" stroke="#3B82F6" stroke-width="2"/>
+        <line x1="354" y1="36" x2="326" y2="64" stroke="#3B82F6" stroke-width="2"/>
+        <circle cx="340" cy="50" r="22" fill="rgba(59,130,246,0.15)" class="lamp-glow"/>
+        <text x="328" y="92" fill="#93C5FD" font-size="12" font-weight="bold">Lampe 2</text>
+
+        <!-- Flèches courant -->
+        <text x="120" y="45" fill="#6EE7B7" font-size="18">→</text>
+        <text x="262" y="45" fill="#6EE7B7" font-size="18">→</text>
+        <text x="418" y="135" fill="#6EE7B7" font-size="18">↓</text>
+        <text x="260" y="218" fill="#6EE7B7" font-size="18">←</text>
+        <text x="42" y="175" fill="#6EE7B7" font-size="18">↑</text>
+
+        <text x="115" y="195" fill="rgba(255,255,255,0.4)" font-size="11">Un seul chemin pour le courant</text>
+
+        <!-- Légende intensité -->
+        <text x="60" y="248" fill="#F59E0B" font-size="11">⚡ Même intensité partout dans le circuit</text>
+      </svg>
+    </div>
+
+    <p><strong style="color:#93C5FD">Ce qu'il faut retenir pour le circuit en série :</strong></p>
+
+    <div class="def-box def-blue" style="margin-bottom:10px">
+      🔁 <strong>Un seul chemin</strong> pour le courant électrique.
+    </div>
+    <div class="def-box def-blue" style="margin-bottom:10px">
+      ⚡ L'<strong>intensité est la même</strong> en tout point du circuit.
+    </div>
+    <div class="def-box def-blue" style="margin-bottom:10px">
+      💡 Les lampes brillent <strong>moins fort</strong> que seules (la tension de la pile se partage).
+    </div>
+    <div class="def-box def-blue" style="margin-bottom:10px">
+      ❌ Si une lampe tombe en panne → <strong>tout s'éteint</strong>.
+    </div>
+    <div class="def-box def-blue">
+      🔋 La pile se décharge <strong>moins vite</strong> avec plus de lampes en série.
+    </div>
+  </div>
+
+  <!-- DERIVATION -->
+  <div class="circuit-panel" id="panel-derive">
+    <div class="def-box def-green">
+      <strong style="color:#6EE7B7">🟢 Circuit en dérivation :</strong><br>
+      Les dipôles sont branchés entre les <strong>mêmes deux points</strong>. Il y a <strong>plusieurs chemins</strong> pour le courant.
+    </div>
+
+    <div class="schema-wrap">
+      <p>📐 Schéma d'un circuit en dérivation (2 lampes)</p>
+      <svg viewBox="0 0 500 300" width="100%" style="max-width:480px">
+        <rect width="500" height="300" fill="#07090f" rx="12"/>
+
+        <!-- Fils principaux haut et bas -->
+        <line x1="60" y1="60" x2="440" y2="60" stroke="#10B981" stroke-width="3"/>
+        <line x1="60" y1="240" x2="440" y2="240" stroke="#10B981" stroke-width="3"/>
+
+        <!-- Côté gauche pile -->
+        <line x1="60" y1="60" x2="60" y2="240" stroke="#10B981" stroke-width="3"/>
+
+        <!-- PILE -->
+        <line x1="48" y1="130" x2="72" y2="130" stroke="#F59E0B" stroke-width="4"/>
+        <line x1="54" y1="160" x2="66" y2="160" stroke="#F59E0B" stroke-width="2"/>
+        <text x="22" y="150" fill="#F59E0B" font-size="11" font-weight="bold">PILE</text>
+
+        <!-- Côté droit -->
+        <line x1="440" y1="60" x2="440" y2="240" stroke="#10B981" stroke-width="3"/>
+
+        <!-- Branche 1 - LAMPE 1 -->
+        <line x1="190" y1="60" x2="190" y2="100" stroke="#10B981" stroke-width="2.5"/>
+        <line x1="190" y1="160" x2="190" y2="240" stroke="#10B981" stroke-width="2.5"/>
+        <circle cx="190" cy="130" r="28" fill="none" stroke="#10B981" stroke-width="2.5"/>
+        <line x1="170" y1="110" x2="210" y2="150" stroke="#10B981" stroke-width="2"/>
+        <line x1="210" y1="110" x2="170" y2="150" stroke="#10B981" stroke-width="2"/>
+        <circle cx="190" cy="130" r="28" fill="rgba(16,185,129,0.12)" class="lamp-glow"/>
+        <text x="162" y="186" fill="#6EE7B7" font-size="12" font-weight="bold">Lampe 1</text>
+
+        <!-- Branche 2 - LAMPE 2 -->
+        <line x1="330" y1="60" x2="330" y2="100" stroke="#10B981" stroke-width="2.5"/>
+        <line x1="330" y1="160" x2="330" y2="240" stroke="#10B981" stroke-width="2.5"/>
+        <circle cx="330" cy="130" r="28" fill="none" stroke="#10B981" stroke-width="2.5"/>
+        <line x1="310" y1="110" x2="350" y2="150" stroke="#10B981" stroke-width="2"/>
+        <line x1="350" y1="110" x2="310" y2="150" stroke="#10B981" stroke-width="2"/>
+        <circle cx="330" cy="130" r="28" fill="rgba(16,185,129,0.12)" class="lamp-glow"/>
+        <text x="302" y="186" fill="#6EE7B7" font-size="12" font-weight="bold">Lampe 2</text>
+
+        <!-- Flèches courant -->
+        <text x="100" y="55" fill="#FDE68A" font-size="16">→</text>
+        <text x="250" y="55" fill="#FDE68A" font-size="16">→</text>
+        <text x="170" y="95" fill="#FDE68A" font-size="14">↓</text>
+        <text x="312" y="95" fill="#FDE68A" font-size="14">↓</text>
+        <text x="445" y="155" fill="#FDE68A" font-size="16">↓</text>
+
+        <text x="80" y="278" fill="rgba(255,255,255,0.4)" font-size="11">Plusieurs chemins — le courant se divise</text>
+        <text x="80" y="294" fill="#F59E0B" font-size="11">⚡ Chaque lampe reçoit la tension totale de la pile</text>
+      </svg>
+    </div>
+
+    <p><strong style="color:#6EE7B7">Ce qu'il faut retenir pour le circuit en dérivation :</strong></p>
+
+    <div class="def-box def-green" style="margin-bottom:10px">
+      🔁 <strong>Plusieurs chemins</strong> pour le courant électrique.
+    </div>
+    <div class="def-box def-green" style="margin-bottom:10px">
+      ⚡ Le courant se <strong>divise</strong> entre les branches.
+    </div>
+    <div class="def-box def-green" style="margin-bottom:10px">
+      💡 Les lampes brillent <strong>aussi fort</strong> que seules (chaque lampe reçoit toute la tension).
+    </div>
+    <div class="def-box def-green" style="margin-bottom:10px">
+      ✅ Si une lampe tombe en panne → <strong>les autres continuent à briller</strong>.
+    </div>
+    <div class="def-box def-green">
+      🔋 La pile se décharge <strong>plus vite</strong> avec plus de lampes en dérivation.
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- PARTIE 3 : Comparaison -->
+
+  <div class="chapitre" id="part4">
+    <div class="chapitre-header ch-compare">
+      <div class="num" style="background:var(--purple)">3</div>
+      <h2>Comparaison : série vs dérivation</h2>
+    </div>
+    <div class="chapitre-body">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width:34%;color:var(--muted)">Question</th>
+            <th class="th-serie">🔵 En série</th>
+            <th class="th-derive">🟢 En dérivation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label">Nombre de chemins</td>
+            <td class="td-serie">1 seul chemin</td>
+            <td class="td-derive">Plusieurs chemins</td>
+          </tr>
+          <tr>
+            <td class="td-label">Intensité du courant</td>
+            <td class="td-serie">Identique partout</td>
+            <td class="td-derive">Se divise entre les branches</td>
+          </tr>
+          <tr>
+            <td class="td-label">Éclat des lampes</td>
+            <td class="td-serie">Moins fort que seules</td>
+            <td class="td-derive">Aussi fort que seules</td>
+          </tr>
+          <tr>
+            <td class="td-label">Si une lampe grille</td>
+            <td class="td-serie">❌ Tout s'éteint</td>
+            <td class="td-derive">✅ Les autres restent allumées</td>
+          </tr>
+          <tr>
+            <td class="td-label">Durée de la pile</td>
+            <td class="td-serie">Plus longue (courant faible)</td>
+            <td class="td-derive">Plus courte (courant fort)</td>
+          </tr>
+          <tr>
+            <td class="td-label">Exemple du quotidien</td>
+            <td class="td-serie">Anciennes guirlandes de Noël</td>
+            <td class="td-derive">Électricité de la maison</td>
+          </tr>
+        </tbody>
+      </table>
+
+```
+  <div class="info-box" style="margin-top:10px">
+    <span class="icon">🏠</span>
+    <div>Chez toi, tous les appareils électriques (télé, lampes, frigo...) sont branchés <strong>en dérivation</strong>. C'est pourquoi, quand tu éteins la lumière, le frigo continue de fonctionner !</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- QUIZ -->
+
+  <div class="chapitre" id="part5">
+    <div class="chapitre-header ch-quiz-head">
+      <div class="num" style="background:var(--yellow)">🎯</div>
+      <h2>Quiz — Teste-toi !</h2>
+    </div>
+    <div class="chapitre-body">
+      <div class="quiz-progress" id="qDots"></div>
+      <div id="quizArea"></div>
+    </div>
+  </div>
+
+  <!-- À RETENIR -->
+
+  <div class="retenir">
+    <h3>⚡ À retenir — L'essentiel</h3>
+    <ul>
+      <li>Un circuit est un <strong>chemin fermé</strong> parcouru par le courant</li>
+      <li>En série = <strong>1 seul chemin</strong> → si une lampe grille, tout s'éteint</li>
+      <li>En dérivation = <strong>plusieurs chemins</strong> → chaque branche est indépendante</li>
+      <li>En série, les lampes brillent <strong>moins fort</strong> mais la pile dure plus longtemps</li>
+      <li>En dérivation, les lampes brillent <strong>aussi fort</strong> mais la pile se décharge vite</li>
+      <li>L'électricité à la maison est branchée <strong>en dérivation</strong></li>
+    </ul>
+  </div>
+
+</main>
+
+<script>
+// Circuit tabs
+function showCircuit(type, btn) {
+  document.querySelectorAll('.circuit-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ctab').forEach(t => { t.classList.remove('active-serie'); t.classList.remove('active-derive'); });
+  document.getElementById('panel-' + type).classList.add('active');
+  btn.classList.add('active-' + type);
+}
+
+// Quiz
+const questions = [
+  { q: "Dans un circuit en série, que se passe-t-il si une lampe est grillée ?", opts: ["Les autres lampes brillent encore", "Tout le circuit s'éteint", "La pile se recharge", "Rien ne change"], ans: 1 },
+  { q: "Dans un circuit en dérivation, les lampes brillent...", opts: ["Moins fort que seules", "Plus fort que seules", "Aussi fort que seules", "De façon aléatoire"], ans: 2 },
+  { q: "Quelle est la règle de l'intensité dans un circuit en série ?", opts: ["L'intensité est différente partout", "L'intensité est la même en tout point", "L'intensité est nulle", "L'intensité double à chaque lampe"], ans: 1 },
+  { q: "Où est branchée l'électricité dans une maison ?", opts: ["En série", "En dérivation", "Les deux à la fois", "Aucun des deux"], ans: 1 },
+  { q: "Avec 3 lampes en série, la pile se décharge...", opts: ["Plus vite qu'avec 1 seule lampe", "Moins vite qu'avec 1 seule lampe", "À la même vitesse", "La pile n'est pas affectée"], ans: 1 },
+  { q: "Dans un circuit en dérivation, que se passe-t-il si une lampe tombe en panne ?", opts: ["Tout s'éteint", "Seule cette lampe s'éteint, les autres restent allumées", "La pile explose", "Toutes les lampes brillent plus fort"], ans: 1 },
+];
+
+let qIdx = 0, score = 0, results = [];
+
+function buildDots() {
+  const dots = document.getElementById('qDots');
+  dots.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'q-dot' + (i === 0 ? ' current' : '');
+    d.id = 'dot' + i;
+    dots.appendChild(d);
+  });
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quizArea');
+  if (qIdx >= questions.length) {
+    let msg = score === questions.length ? '🏆 Parfait !' : score >= 4 ? '🎉 Très bien !' : score >= 3 ? '😊 Bien !' : '💪 Continue de réviser !';
+    area.innerHTML = `<div class="quiz-score">
+      <div class="score-big">${score >= 5 ? '🏆' : score >= 4 ? '😊' : '💪'}</div>
+      <div class="score-big-text">${score} / ${questions.length}</div>
+      <p style="color:var(--muted);font-size:1.1em">${msg}</p>
+      <button class="quiz-restart" onclick="qIdx=0;score=0;results=[];buildDots();renderQuiz()">🔄 Recommencer</button>
+    </div>`;
+    return;
+  }
+  const q = questions[qIdx];
+  const optsHTML = q.opts.map((o, i) => `<button class="quiz-opt" id="qopt${i}" onclick="answer(${i})">${o}</button>`).join('');
+  area.innerHTML = `<div class="quiz-card">
+    <p style="color:var(--muted);font-size:0.9em;margin-bottom:8px">Question ${qIdx+1} sur ${questions.length}</p>
+    <p class="quiz-q">${q.q}</p>
+    <div class="quiz-options">${optsHTML}</div>
+    <div id="qfb" class="quiz-feedback"></div>
+    <button class="quiz-next" id="qnext" onclick="nextQ()">Question suivante →</button>
+  </div>`;
+}
+
+function answer(i) {
+  const q = questions[qIdx];
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+  const fb = document.getElementById('qfb');
+  if (i === q.ans) {
+    document.getElementById('qopt' + i).classList.add('correct');
+    fb.className = 'quiz-feedback fb-ok'; fb.style.display = 'block';
+    fb.textContent = '✅ Bonne réponse ! Excellent !';
+    score++;
+    results.push(true);
+    document.getElementById('dot' + qIdx).classList.remove('current'); document.getElementById('dot' + qIdx).classList.add('done-ok');
+  } else {
+    document.getElementById('qopt' + i).classList.add('wrong');
+    document.getElementById('qopt' + q.ans).classList.add('correct');
+    fb.className = 'quiz-feedback fb-nok'; fb.style.display = 'block';
+    fb.textContent = '❌ Pas tout à fait... Bonne réponse : ' + q.opts[q.ans];
+    results.push(false);
+    document.getElementById('dot' + qIdx).classList.remove('current'); document.getElementById('dot' + qIdx).classList.add('done-nok');
+  }
+  document.getElementById('qnext').style.display = 'inline-block';
+}
+
+function nextQ() {
+  qIdx++;
+  if (qIdx < questions.length) {
+    document.getElementById('dot' + qIdx).classList.add('current');
+  }
+  renderQuiz();
+}
+
+buildDots();
+renderQuiz();
+</script>
+
+</body>
+</html>
